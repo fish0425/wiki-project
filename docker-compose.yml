@@ -1,0 +1,12 @@
+services:
+  wiki:
+    image: ghcr.io/requarks/wiki:2
+    container_name: wikijs
+    restart: unless-stopped
+    environment:
+      DB_TYPE: sqlite
+      DB_FILEPATH: /wiki/data/db/wiki.sqlite
+    volumes:
+      - /data/wiki/db:/wiki/data/db
+    ports:
+      - "127.0.0.1:3000:3000"
